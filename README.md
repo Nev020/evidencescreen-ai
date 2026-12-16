@@ -1,6 +1,17 @@
 # EvidenceScreen AI
 Human-in-the-loop machine learning for systematic-review screening. A research prototype inspired by manual evidence synthesis in hand surgery.
 
+## External validation — SYNERGY+
+
+**[Launch live demo](https://evidencescreen-ai.streamlit.app/)** · [Research report](docs/EXTERNAL_VALIDATION.md) · [Run-level results](results/external/all_runs.csv) · [Summary](results/external/summary.csv)
+
+640 retrospective runs across five reviews (2,979 records summed across reviews), four ranking methods and 20 seeds per task/review/method. Logistic regression achieved mean potential workload savings of **44.9% at 100% recall** across three abstract-screening reviews and 44.35% across five final-inclusion reviews. These are unweighted review means, not prospective stopping guarantees.
+
+![External validation comparison](figures/external_validation.svg)
+
+Reproduce using `validate_multi.py` from the local data workspace; keep restricted abstracts out of GitHub. See the report for limitations.
+
+
 ## Research question
 Can active learning prioritize abstracts and reduce the screening workload needed to recover known relevant studies, compared with random ordering?
 
