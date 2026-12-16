@@ -1,0 +1,50 @@
+:root { --ink:#1d1d1f; --muted:#626268; --line:#dedee3; --blue:#0066cc; }
+.stApp { background:#f5f5f7; }
+.stApp, .stApp button, .stApp input, .stApp textarea, .stApp label, .stApp p, .stApp h1, .stApp h2, .stApp h3 { font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif; }
+[data-testid="stHeader"] { background:rgba(245,245,247,.85); backdrop-filter:blur(20px); }
+[data-testid="stSidebar"] { background:#fff; border-right:1px solid var(--line); }
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] { padding-top:1rem; }
+.block-container { max-width:1280px; padding:3.5rem 3rem 4rem; }
+.es-kicker { color:var(--blue); font-size:12px; font-weight:650; letter-spacing:.12em; text-transform:uppercase; }
+.es-hero h1 { font-size:clamp(34px,4.4vw,60px); font-weight:650; letter-spacing:-.055em; line-height:1.08; margin:.45rem 0 .65rem; padding:0; }
+.es-hero p { font-size:18px; color:var(--muted); letter-spacing:-.02em; margin:0 0 1.2rem; }
+.es-brand { display:flex; align-items:center; gap:10px; font-size:16px; font-weight:650; letter-spacing:-.03em; margin-bottom:24px; }
+.es-mark { width:32px; height:32px; border-radius:10px; background:#1d1d1f; color:white; display:grid; place-items:center; }
+[data-testid="stMetric"] { background:white; border:1px solid #e6e6eb; border-radius:18px; padding:20px 22px; min-height:112px; }
+[data-testid="stMetricLabel"] p { color:var(--muted); font-size:13px; font-weight:500; }
+[data-testid="stMetricValue"] { font-size:38px; font-weight:600; letter-spacing:-.055em; font-variant-numeric:tabular-nums; }
+.stTabs [data-baseweb="tab-list"] { gap:24px; border-bottom:1px solid var(--line); margin-top:12px; }
+.stTabs [data-baseweb="tab"] { height:54px; padding:0 4px; font-weight:550; }
+.stTabs [data-baseweb="tab-highlight"] { background:var(--blue); }
+.stButton button,.stDownloadButton button { border-radius:12px; min-height:42px; font-weight:550; border:1px solid #d2d2d7; }
+.stButton button[kind="primary"] { background:var(--blue); color:white; border-color:var(--blue); }
+.stButton button:focus-visible,.stDownloadButton button:focus-visible { outline:3px solid #66aaff; outline-offset:3px; }
+[data-baseweb="input"],[data-baseweb="textarea"],[data-baseweb="select"] > div { border-radius:12px; }
+[data-testid="stFileUploaderDropzone"] { border:1px dashed #b8b8c0; border-radius:14px; background:#f5f5f7; }
+[data-testid="stDataFrame"] { border-radius:14px; overflow:hidden; border:1px solid #e0e0e5; }
+[data-testid="stAlert"] { border-radius:14px; }
+[data-testid="stProgress"] [role="progressbar"] { border-radius:999px; }
+.es-section { font-size:23px; font-weight:650; letter-spacing:-.035em; margin:12px 0 4px; }
+@media(max-width:700px) { .block-container { padding:2rem 1rem; } .stTabs [data-baseweb="tab-list"] { gap:10px; } [data-testid="stMetric"] { padding:14px; } }
+
+/* Web adaptation of Apple HIG: system typography, restrained hierarchy, accessible controls. */
+.stApp { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-optical-sizing:auto; }
+.stApp button, .stApp input, .stApp textarea, .stApp label, .stApp p, .stApp h1, .stApp h2, .stApp h3 { font-family:inherit; }
+.es-hero h1 { font-size:2rem; font-weight:600; letter-spacing:-.035em; }
+.es-hero p { font-size:1rem; line-height:1.6; }
+.es-kicker { text-transform:none; letter-spacing:.02em; font-weight:500; }
+.es-section { font-size:1.25rem; font-weight:600; }
+.stApp h2 { font-size:1.5rem; font-weight:600; }
+.stApp h3 { font-size:1.25rem; font-weight:600; }
+[data-testid="stMarkdownContainer"] p { line-height:1.65; overflow-wrap:anywhere; }
+.stApp code, .stApp pre { font-family:ui-monospace, SFMono-Regular, Consolas, monospace; font-size:.875rem; }
+[data-testid="stMetric"] { border-radius:12px; min-height:96px; padding:16px; }
+[data-testid="stMetricValue"] { font-size:2rem; letter-spacing:-.035em; }
+.stButton button,.stDownloadButton button { min-height:44px; border-radius:9px; font-weight:500; }
+.stApp :is(button,input,textarea,a,[tabindex]):focus-visible { outline:3px solid #0066cc; outline-offset:3px; }
+.stTabs [data-baseweb="tab-list"] { overflow-x:auto; gap:16px; }
+.stTabs [data-baseweb="tab"] { white-space:nowrap; font-weight:500; }
+.stApp mark { background:#ffe7a3; color:#332500; border-radius:2px; padding:0 .08em; }
+@media(prefers-reduced-motion:reduce) { .stApp *, .stApp *::before, .stApp *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } }
+@media(prefers-reduced-transparency:reduce) { [data-testid="stHeader"] { backdrop-filter:none; background:#f5f5f7; } }
+@media(max-width:700px) { .es-hero h1 { font-size:1.75rem; } .block-container { padding:2rem 1rem; } }
