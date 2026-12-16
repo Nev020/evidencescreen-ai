@@ -11,12 +11,15 @@ from datetime import datetime, timezone
 from workspace import snapshot, restore, undo
 st.set_page_config(page_title='EvidenceScreen AI',page_icon=':material/library_books:',layout='wide')
 st.markdown("<style>" + Path(__file__).with_name("ui.css").read_text() + "</style>", unsafe_allow_html=True)
-st.markdown('<div class="es-hero"><div class="es-kicker">Research workspace · 7.0</div><h1>Evidence.</h1><p>Find the evidence that matters.</p></div>', unsafe_allow_html=True)
+st.markdown('<div class="es-hero"><div class="es-kicker">Research workspace · 7.1</div><h1>Evidence.</h1><p>Find the evidence that matters.</p></div>', unsafe_allow_html=True)
 st.warning('Research prototype. Scores prioritize reading; they never automatically exclude studies. Demo data are synthetic.')
+with st.expander('Getting started', expanded=False):
+    st.markdown('**1. Protocol:** define eligibility criteria. **2. Discover or Library:** search PubMed or import references. **3. Screening workspace:** review records and record decisions. **4. Retrospective validation:** compare models on labeled data. **5. Audit & exports:** save your work. AI rankings are advisory; reviewers retain control.')
+    st.caption('Research preview: no persistent cloud projects. Export your project before closing. Do not upload confidential data.')
 if 'pending_restore' in st.session_state:
     saved=st.session_state.pop('pending_restore'); st.session_state.update(df=saved['df'],criteria=saved['criteria'],audit=saved['audit'],deferred=saved['deferred'],search_log=saved['search_log'],source='Restored project',path=os.path.join(tempfile.mkdtemp(),'audit.sqlite')); st.session_state.pop('results',None)
 with st.sidebar:
-    appearance=st.selectbox('Appearance',['System','Light','Dark'])
+    st.caption('Appearance: Light (research preview)')
     density=st.selectbox('Density',['Comfortable','Compact','Spacious'])
     focus=st.checkbox('Focus mode')
     blind=st.checkbox('Blind AI scores',value=True)
@@ -38,8 +41,6 @@ if load:
         if df.empty: raise ValueError('No records found')
         st.session_state.df=df; st.session_state.source='Uploaded records' if upload else 'Synthetic demo'; st.session_state.audit=[]; st.session_state.path=os.path.join(tempfile.mkdtemp(),'audit.sqlite'); st.session_state.pop('results',None)
     except Exception as e: st.error(str(e))
-if appearance=='Dark': st.markdown('<style>.stApp{background:#171719;color:#f5f5f7} [data-testid=stSidebar],[data-testid=stMetric],[data-testid=stHeader]{background:#252528;color:#f5f5f7} :root{--muted:#bcbcc2;--line:#424245}</style>',unsafe_allow_html=True)
-if appearance=='System': st.markdown('<style>@media(prefers-color-scheme:dark){.stApp{background:#171719;color:#f5f5f7}[data-testid=stSidebar],[data-testid=stMetric],[data-testid=stHeader]{background:#252528;color:#f5f5f7}:root{--muted:#bcbcc2;--line:#424245}}</style>',unsafe_allow_html=True)
 if density!='Comfortable': st.markdown('<style>[data-testid=stVerticalBlock]{gap:'+('0.5rem' if density=='Compact' else '1.5rem')+'}</style>',unsafe_allow_html=True)
 df=st.session_state.df; st.caption(st.session_state.source); st.progress(float(df.included.notna().mean()),text='Screening progress')
 a,b,c,d=st.columns(4); a.metric('Unique records',len(df)); b.metric('Reviewed',int(df.included.notna().sum())); c.metric('Included',int((df.included==1).sum())); d.metric('Unreviewed',int(df.included.isna().sum()))
